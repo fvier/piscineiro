@@ -50,27 +50,26 @@ CAROUSEL_SET_TYPES = {
 }
 
 DEFAULT_PLAN_BENEFITS = [
-    'Acesso ilimitado ao aplicativo celular e computador',
-    'Suporte 24h Roubo / Furto',
-    'Central 0800 e monitoramento 24 Horas',
-    'Rastreamento + Bloqueio Remoto',
-    'Equipe de Recuperação Veicular',
+    'Visita semanal agendada com horário fixo',
+    'Tratamento químico completo (Cloro, PH, Alguicida e Clarificante)',
+    'Aspiração do fundo e limpeza de bordas',
+    'Limpeza de pré-filtro e lavagem da areia do filtro',
+    'Relatório digital de qualidade da água pós-manutenção',
 ]
 
 DEFAULT_PLANS = [
-    ('Rastreamento + Assistência', 'Qualquer veículo', 'Sem cobertura FIPE', 62, 'Para qualquer automóvel ou moto', 'QUALQUER VEÍCULO', False),
-    ('Moto Garantida + Assistência', 'Moto', 'Até R$ 15 mil FIPE', 78, 'Para motocicletas de até R$ 15 mil FIPE', 'MOTO', False),
-    ('Moto Top Garantida + Assistência', 'Moto', 'Até R$ 30 mil FIPE', 100, 'Para motocicletas de até R$ 30 mil FIPE', 'MOTO TOP', False),
-    ('Carro Garantido + Assistência', 'Carro', 'Até R$ 30 mil FIPE', 120, 'Para veículos de passeio de até R$ 30 mil FIPE', 'CARRO', False),
-    ('Carro VIP Garantido + Assistência', 'Carro', 'Até R$ 60 mil FIPE', 150, 'Para veículos de passeio de até R$ 60 mil FIPE', 'CARRO VIP', True),
+    ('Manutenção Residencial Básica', 'Residencial', 'Piscinas até 30 mil litros', 180, 'Ideal para piscinas residenciais pequenas a médias', 'RESIDENCIAL', False),
+    ('Manutenção Residencial VIP', 'Residencial', 'Piscinas até 70 mil litros', 280, 'Tratamento completo 2x por semana para piscinas de médio/grande porte', 'RESIDENCIAL VIP', True),
+    ('Manutenção Comercial / Condomínios', 'Comercial', 'Sem limite de volume', 450, 'Atendimento prioritário 3x por semana para condomínios, hotéis e clubes', 'COMERCIAL', False),
+    ('Tratamento de Choque & Água Verde', 'Avulso', 'Qualquer tamanho de piscina', 350, 'Recuperação rápida de água turva ou verde em até 48 horas', 'TRATAMENTO CHOQUE', False),
+    ('Troca de Areia do Filtro & Revisão', 'Serviço Técnico', 'Todos os filtros residenciais/comerciais', 320, 'Substituição da areia do filtro e revisão completa de tubulação e bomba', 'SERVIÇO TÉCNICO', False),
 ]
 
 DEFAULT_LINKS = [
-    ('Fale conosco pelo WhatsApp', '(83) 99138-6279 · Atendimento comercial', 'https://api.whatsapp.com/send?phone=5583991386279', 'ri-whatsapp-line', '#22c55e'),
-    ('Ligar agora', '(83) 99138-6279 · Ligação pela operadora', 'tel:+5583991386279', 'ri-phone-line', '#0ea5e9'),
-    ('Site / Planos', 'Conheça a GPS Paraíba e escolha seu plano', '/', 'ri-global-line', '#2563eb'),
-    ('Portal do Cliente', 'Acesse seu rastreamento e serviços', 'https://lionras.rastrosystem.com.br/acl/login/?next=/pessoa/', 'ri-user-settings-line', '#7c3aed'),
-    ('Localização e atendimento', 'Cajazeiras, Paraíba · Abrir no Google Maps', 'https://maps.app.goo.gl/PEXJxwDcbZ3SoAmv7', 'ri-map-pin-2-line', '#ef4444'),
+    ('Fale com Edinho no WhatsApp', 'Solicite seu orçamento gratuito', 'https://api.whatsapp.com/send?phone=5583991386279&text=Ol%C3%A1%20Edinho!%20Quero%20um%20or%C3%A7amento%20para%20limpeza%20de%20piscina.', 'ri-whatsapp-line', '#22c55e'),
+    ('Ligar Agora', 'Atendimento direto com Edinho Piscineiro', 'tel:+5583991386279', 'ri-phone-line', '#0ea5e9'),
+    ('Nosso Site & Serviços', 'Conheça nossos planos e soluções', '/', 'ri-global-line', '#2563eb'),
+    ('Localização & Atendimento', 'Atendimento em toda a região · Abrir no Google Maps', 'https://maps.google.com', 'ri-map-pin-2-line', '#ef4444'),
 ]
 
 PERMISSION_MODULES = [
@@ -211,9 +210,9 @@ def ensure_commercial_content():
                 changed = True
     if ClientReview.query.count() == 0:
         default_reviews = [
-            ("Carlos Eduardo", "Cliente desde 2023", "avatar-1.jpg", 5, "Instalação muito rápida e limpa no carro. A precisão do aplicativo é excelente e o suporte é sempre prestativo e de prontidão.", 10),
-            ("Fernanda Lima", "Cliente desde 2022", "avatar-2.jpg", 5, "A melhor proteção veicular da Paraíba. O aplicativo é super prático e as notificações de segurança me dão muita paz de espírito.", 20),
-            ("Roberto Silva", "Cliente desde 2023", "avatar-3.jpg", 5, "Atendimento excelente e preço mensal muito justo. Recomendo para quem busca segurança sem complicações para frota ou veículo particular.", 30),
+            ("Marcos Vinícius", "Proprietário de Residência", "avatar-1.jpg", 5, "Edinho cuida da minha piscina há mais de um ano. A água está sempre limpa e cristalina para a família no fim de semana. Profissional de altíssima confiança!", 10),
+            ("Juliana Medeiros", "Síndica de Condomínio", "avatar-2.jpg", 5, "Excelente serviço no nosso condomínio! Pontualidade, controle químico rigoroso e a piscina sempre impecável para os moradores.", 20),
+            ("Roberto Alencar", "Cliente de Casa de Praia", "avatar-3.jpg", 5, "Edinho fez o tratamento de choque na minha piscina que estava verde e o resultado em 24h foi impressionante. Recomendo demais!", 30),
         ]
         for name, role, avatar, rating, text, order in default_reviews:
             db.session.add(ClientReview(
@@ -231,7 +230,7 @@ def ensure_commercial_content():
 
 
 def plan_view(plan):
-    whatsapp_message = quote(f'Olá! Quero contratar o plano {plan.name} da GPS Paraíba.')
+    whatsapp_message = quote(f'Olá Edinho! Quero contratar o serviço {plan.name}.')
     return {
         'id': plan.id, 'nome': plan.name, 'tipoVeiculo': plan.vehicle_type,
         'cobertura': plan.coverage, 'mensalidade': float(plan.monthly_price or 0),
@@ -299,7 +298,7 @@ def ensure_default_user():
             if not default_user:
                 default_user = User(
                     username='admin',
-                    full_name='Administrador GPS Paraíba',
+                    full_name='Edinho Piscineiro (Administrador)',
                     email=admin_email,
                     role='admin',
                     category='Black',
@@ -319,7 +318,7 @@ def ensure_default_user():
 @blueprint.route('/apple-touch-icon.png')
 @blueprint.route('/apple-touch-icon-precomposed.png')
 def serve_favicon():
-    return send_from_directory(os.path.join(current_app.root_path, 'static', 'images'), 'logo_fundo_preto.png')
+    return send_from_directory(os.path.join(current_app.root_path, 'static', 'images'), 'favicon.ico')
 
 
 @blueprint.route('/')
@@ -496,16 +495,16 @@ def ensure_financial_categories():
 
 
 def ensure_financial_companies():
-    default_companies = ['GPS Paraíba', 'Casa']
+    default_companies = ['Edynho Piscineiro', 'Casa']
     for name in default_companies:
         comp = FinancialCompany.query.filter_by(name=name).first()
         if not comp:
             db.session.add(FinancialCompany(name=name, active=True))
-        elif not comp.active and name == 'GPS Paraíba':
+        elif not comp.active and name == 'Edynho Piscineiro':
             comp.active = True
     db.session.commit()
 
-    gps_comp = FinancialCompany.query.filter_by(name='GPS Paraíba').first()
+    gps_comp = FinancialCompany.query.filter_by(name='Edynho Piscineiro').first()
     if gps_comp:
         FinancialEntry.query.filter(FinancialEntry.company_id.is_(None)).update(
             {FinancialEntry.company_id: gps_comp.id}, synchronize_session=False
@@ -796,7 +795,7 @@ def create_financial_entry():
         company_id_str = request.form.get('company_id', '').strip()
         company = db.session.get(FinancialCompany, int(company_id_str)) if company_id_str.isdigit() else None
         if not company:
-            company = FinancialCompany.query.filter_by(name='GPS Paraíba').first()
+            company = FinancialCompany.query.filter_by(name='Edynho Piscineiro').first()
         description = request.form.get('description', '').strip()
         amount = parse_money(request.form.get('amount'))
         due_date = date.fromisoformat(request.form.get('due_date', ''))
@@ -1093,7 +1092,7 @@ def api_integracao_lancamentos():
                 'entry_type': e.entry_type,
                 'due_date': e.due_date.isoformat(),
                 'status': eff_status,
-                'company': e.company.name if e.company else 'GPS Paraíba',
+                'company': e.company.name if e.company else 'Edynho Piscineiro',
                 'category': e.category.name if e.category else '',
                 'notes': e.notes or ''
             })
