@@ -114,6 +114,86 @@
     html[data-bs-theme="dark"] .dark-text-light {
         color: #f1f5f9 !important;
     }
+
+    /* Hero Ticker & Letreiro Rotativo Styles */
+    .hero-ticker-wrapper {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 2px solid rgba(2, 132, 199, 0.25);
+        border-radius: 18px;
+        padding: 0 20px;
+        box-shadow: 0 12px 32px rgba(2, 132, 199, 0.15);
+        overflow: hidden;
+        height: 58px;
+        display: flex;
+        align-items: center;
+    }
+    .hero-ticker-track {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hero-ticker-item {
+        height: 58px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #0f172a;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .hero-ticker-item i {
+        font-size: 1.4rem;
+    }
+
+    /* Continuous Marquee Ticker Bar */
+    .marquee-ticker-container {
+        width: 100%;
+        overflow: hidden;
+        background: linear-gradient(90deg, #0284c7 0%, #0369a1 100%);
+        color: #ffffff;
+        padding: 12px 0;
+        box-shadow: 0 4px 20px rgba(2, 132, 199, 0.25);
+    }
+    .marquee-ticker-content {
+        display: flex;
+        gap: 40px;
+        width: max-content;
+        animation: marqueeScroll 22s linear infinite;
+    }
+    .marquee-ticker-content:hover {
+        animation-play-state: paused;
+    }
+    .marquee-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+    .marquee-item i {
+        font-size: 18px;
+        color: #7dd3fc;
+    }
+    @keyframes marqueeScroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    html[data-bs-theme="dark"] .hero-ticker-wrapper {
+        background: rgba(15, 23, 42, 0.92);
+        border-color: rgba(2, 132, 199, 0.4);
+    }
+    html[data-bs-theme="dark"] .hero-ticker-item {
+        color: #f8fafc;
+    }
     .reviews-carousel {
         position: relative;
         overflow: hidden;
@@ -271,30 +351,28 @@
                     Manutenção preventiva, tratamento químico completo (cloro, pH, alcalinidade), aspiração profunda e lavagem de filtros com a garantia e confiança do <b>Edinho Piscineiro</b>.
                 </p>
 
-                <!-- Information Badges -->
-                <div class="row g-2 mb-4" style="max-width: 560px;">
-                    <div class="col-6">
-                        <div class="p-2-5 px-3 glass-badge rounded-3 d-flex align-items-center gap-2 shadow-sm">
-                            <i class="ri-flask-fill text-primary fs-18"></i>
-                            <span class="fw-bold text-dark fs-14">Tratamento Químico 100%</span>
+                <!-- Letreiro Rotativo Dinâmico (Hero Ticker) -->
+                <div class="hero-ticker-wrapper mb-4" style="max-width: 560px;">
+                    <div class="hero-ticker-track" id="heroTickerTrack">
+                        <div class="hero-ticker-item">
+                            <i class="ri-flask-fill text-primary"></i>
+                            <span>Tratamento Químico 100%</span>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill fs-11 ms-auto px-2-5 py-1">Especialidade</span>
                         </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="p-2-5 px-3 glass-badge rounded-3 d-flex align-items-center gap-2 shadow-sm">
-                            <i class="ri-building-4-fill text-success fs-18"></i>
-                            <span class="fw-bold text-dark fs-14">Casas & Condomínios</span>
+                        <div class="hero-ticker-item">
+                            <i class="ri-building-4-fill text-success"></i>
+                            <span>Casas & Condomínios</span>
+                            <span class="badge bg-success-subtle text-success rounded-pill fs-11 ms-auto px-2-5 py-1">Residencial & Comercial</span>
                         </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="p-2-5 px-3 glass-badge rounded-3 d-flex align-items-center gap-2 shadow-sm">
-                            <i class="ri-water-flash-fill text-info fs-18"></i>
-                            <span class="fw-bold text-dark fs-14">Solução para Água Verde</span>
+                        <div class="hero-ticker-item">
+                            <i class="ri-water-flash-fill text-info"></i>
+                            <span>Solução para Água Verde</span>
+                            <span class="badge bg-info-subtle text-info rounded-pill fs-11 ms-auto px-2-5 py-1">Recuperação 24h</span>
                         </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="p-2-5 px-3 glass-badge rounded-3 d-flex align-items-center gap-2 shadow-sm">
-                            <i class="ri-tools-fill text-warning fs-18"></i>
-                            <span class="fw-bold text-dark fs-14">Troca de Areia do Filtro</span>
+                        <div class="hero-ticker-item">
+                            <i class="ri-tools-fill text-warning"></i>
+                            <span>Troca de Areia do Filtro</span>
+                            <span class="badge bg-warning-subtle text-warning rounded-pill fs-11 ms-auto px-2-5 py-1">Manutenção Técnica</span>
                         </div>
                     </div>
                 </div>
@@ -350,6 +428,26 @@
         </div>
     </div>
 </section>
+
+<!-- Banner Letreiro Contínuo (Infinite Marquee) -->
+<div class="marquee-ticker-container">
+    <div class="marquee-ticker-content">
+        <div class="marquee-item"><i class="ri-flask-line"></i> Tratamento Químico 100%</div>
+        <div class="marquee-item"><i class="ri-drop-line"></i> Água Cristalina &amp; Pura</div>
+        <div class="marquee-item"><i class="ri-building-4-line"></i> Casas &amp; Condomínios</div>
+        <div class="marquee-item"><i class="ri-water-flash-line"></i> Solução para Água Verde</div>
+        <div class="marquee-item"><i class="ri-tools-line"></i> Troca de Areia do Filtro</div>
+        <div class="marquee-item"><i class="ri-shield-check-line"></i> Garantia Edinho Piscineiro</div>
+
+        <!-- Duplicado para movimento infinito e contínuo -->
+        <div class="marquee-item"><i class="ri-flask-line"></i> Tratamento Químico 100%</div>
+        <div class="marquee-item"><i class="ri-drop-line"></i> Água Cristalina &amp; Pura</div>
+        <div class="marquee-item"><i class="ri-building-4-line"></i> Casas &amp; Condomínios</div>
+        <div class="marquee-item"><i class="ri-water-flash-line"></i> Solução para Água Verde</div>
+        <div class="marquee-item"><i class="ri-tools-line"></i> Troca de Areia do Filtro</div>
+        <div class="marquee-item"><i class="ri-shield-check-line"></i> Garantia Edinho Piscineiro</div>
+    </div>
+</div>
 
 <!-- Seção: Planos e Serviços -->
 <section id="planos" class="py-5 bg-white border-top border-light-subtle">
@@ -629,6 +727,18 @@
             updateLandingThemeButton();
         });
         updateLandingThemeButton();
+
+        // Hero Ticker Letreiro Auto-Rotation
+        const heroTickerTrack = document.getElementById('heroTickerTrack');
+        if (heroTickerTrack) {
+            let tickerIndex = 0;
+            const tickerItems = heroTickerTrack.querySelectorAll('.hero-ticker-item');
+            const tickerCount = tickerItems.length;
+            setInterval(() => {
+                tickerIndex = (tickerIndex + 1) % tickerCount;
+                heroTickerTrack.style.transform = `translateY(-${tickerIndex * 58}px)`;
+            }, 2600);
+        }
 
         // Google Reviews Carousel Auto-Rotation
         const track = document.getElementById('reviewsTrack');
