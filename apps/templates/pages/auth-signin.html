@@ -1,6 +1,6 @@
 {% extends 'layouts/base.html' %}
 
-{% block title %}Entrar no Painel | GPS Paraíba{% endblock title %}
+{% block title %}Entrar no Painel | Edynho Piscineiro{% endblock title %}
 
 {% block body_attribute %}class="authentication-bg"{% endblock body_attribute %}
 
@@ -9,7 +9,7 @@
     .login-panel { max-width: 420px; }
     .login-panel .card-body { padding: 2rem; }
     .login-panel .form-control { min-height: 42px; }
-    .login-brand { height: 44px; width: auto; }
+    .login-brand { max-height: 64px; width: auto; object-fit: contain; }
     @media (max-width: 575.98px) {
         .login-panel .card-body { padding: 1.5rem; }
         .account-pages { padding: 1rem 0 !important; }
@@ -26,10 +26,10 @@
                     <div class="card-body">
                         <div class="mx-auto mb-3 text-center auth-logo">
                             <a href="/" class="d-inline-flex align-items-center justify-content-center text-decoration-none">
-                                <img src="{{ config.ASSETS_ROOT }}/images/logo_fundo_preto.png" alt="GPS Paraíba" class="login-brand rounded-2 shadow-sm">
+                                <img src="{{ config.ASSETS_ROOT }}/images/logo-edynho.png" alt="Edynho Piscineiro" class="login-brand">
                             </a>
                         </div>
-                        <h1 class="fw-bold text-center fs-20 text-primary mb-1">Acessar GPS Paraíba</h1>
+                        <h1 class="fw-bold text-center fs-20 text-primary mb-1">Painel Edynho Piscineiro</h1>
                         <p class="text-muted text-center small mb-3">Informe seus dados para entrar no painel.</p>
 
                         {% if request.args.get('msg') == 'login_required' %}
